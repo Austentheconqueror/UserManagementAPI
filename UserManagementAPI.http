@@ -1,0 +1,49 @@
+@host = http://localhost:5160
+
+### List all users
+GET {{host}}/api/users
+
+### Create a user (copy the returned ID into the requests below)
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Sample User",
+  "email": "sample@example.test"
+}
+
+### Read one user; replace 1 with the created user ID
+GET {{host}}/api/users/1
+
+### Update user
+PUT {{host}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Updated User",
+  "email": "updated@example.test"
+}
+
+### Invalid user (expect 400)
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email"
+}
+
+### Duplicate email after successful update (expect 409)
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Duplicate User",
+  "email": "UPDATED@example.test"
+}
+
+### Delete user (expect 204)
+DELETE {{host}}/api/users/1
+
+### Verify deletion (expect 404)
+GET {{host}}/api/users/1
